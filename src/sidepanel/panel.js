@@ -22,13 +22,24 @@ function renderList(name, items) {
 
 function render(s) {
   applyTheme(s.theme);
+  $('enabled').checked = s.enabled;
   $('hideShorts').checked = s.hideShorts;
+  $('status').textContent = s.enabled ? 'On — your preferences are applied' : 'Off — YouTube is unchanged';
+  document.body.classList.toggle('off', !s.enabled);
+  for (const b of document.querySelectorAll('#modes button')) {
+    b.setAttribute('aria-checked', String(b.dataset.mode === s.mode));
+  }
   for (const b of document.querySelectorAll('#themes button')) {
     b.setAttribute('aria-checked', String(b.dataset.theme === s.theme));
   }
   for (const name of LISTS) renderList(name, s[name]);
 }
 
+$('enabled').addEventListener('change', (e) => updateSettings({ enabled: e.target.checked }));
+$('modes').addEventListener('click', (e) => {
+  const mode = e.target.dataset?.mode;
+  if (mode) updateSettings({ mode });
+});
 $('themes').addEventListener('click', (e) => {
   const theme = e.target.dataset?.theme;
   if (theme) updateSettings({ theme });

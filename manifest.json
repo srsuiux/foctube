@@ -3,25 +3,25 @@
   "name": "FocTube",
   "version": "0.0.1",
   "description": "Control what you see on YouTube. Local-first, no tracking.",
-  "permissions": ["storage"],
-  "host_permissions": ["https://www.youtube.com/*"],
+  "permissions": [
+    "storage",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
   "icons": {
     "16": "assets/icons/icon-16.png",
     "32": "assets/icons/icon-32.png",
     "48": "assets/icons/icon-48.png",
     "128": "assets/icons/icon-128.png"
   },
-  "options_ui": {
-    "page": "src/options/options.html",
-    "open_in_tab": true
-  },
   "action": {
     "default_title": "FocTube",
     "default_icon": {
       "16": "assets/icons/icon-16.png",
       "32": "assets/icons/icon-32.png"
-    },
-    "default_popup": "src/popup/popup.html"
+    }
   },
   "background": {
     "service_worker": "src/background/service-worker.js",
@@ -29,16 +29,31 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://www.youtube.com/*"],
-      "css": ["src/content/shorts.css"],
-      "js": ["src/content/loader.js"],
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "css": [
+        "src/content/shorts.css"
+      ],
+      "js": [
+        "src/content/loader.js"
+      ],
       "run_at": "document_start"
     }
   ],
   "web_accessible_resources": [
     {
-      "resources": ["src/content/main.js", "src/core/storage/index.js", "src/shared/constants.js"],
-      "matches": ["https://www.youtube.com/*"]
+      "resources": [
+        "src/content/main.js",
+        "src/core/storage/index.js",
+        "src/shared/constants.js"
+      ],
+      "matches": [
+        "https://www.youtube.com/*"
+      ]
     }
-  ]
+  ],
+  "side_panel": {
+    "default_path": "src/sidepanel/panel.html"
+  }
 }

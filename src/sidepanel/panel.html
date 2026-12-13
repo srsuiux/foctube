@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FocTube</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">
+        <img src="../../assets/icons/icon-48.png" alt="" width="28" height="28">
+        <h1>Foc<span>Tube</span></h1>
+      </div>
+      <label class="switch" aria-label="FocTube on or off">
+        <input type="checkbox" id="enabled" role="switch"><span class="track"></span>
+      </label>
+    </header>
+    <p id="status" class="muted" aria-live="polite"></p>
+
+    <div id="controls">
+      <section aria-labelledby="h-mode">
+        <h2 id="h-mode">Mode</h2>
+        <div class="segments modes" role="radiogroup" aria-labelledby="h-mode" id="modes">
+          <button role="radio" data-mode="normal">Normal</button>
+          <button role="radio" data-mode="coding">Coding</button>
+          <button role="radio" data-mode="focus">Focus</button>
+          <button role="radio" data-mode="learning">Learning</button>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Hide Shorts</h2>
+        <label class="switch" aria-label="Hide Shorts">
+          <input type="checkbox" id="hideShorts" role="switch"><span class="track"></span>
+        </label>
+      </section>
+
+      <section aria-labelledby="h-prefs">
+        <h2 id="h-prefs">Content preferences</h2>
+        <h3 id="h-preferred">Preferred</h3>
+        <form class="add" data-list="preferred">
+          <input type="text" aria-labelledby="h-preferred" placeholder="e.g. programming" maxlength="40">
+          <button type="submit">Add</button>
+        </form>
+        <ul class="chips" id="list-preferred"></ul>
+
+        <h3 id="h-blocked">Blocked</h3>
+        <form class="add" data-list="blocked">
+          <input type="text" aria-labelledby="h-blocked" placeholder="e.g. comedy" maxlength="40">
+          <button type="submit">Add</button>
+        </form>
+        <ul class="chips" id="list-blocked"></ul>
+        <p class="muted">Saved now; applied to your feed once category filtering ships.</p>
+      </section>
+    </div>
+
+    <section aria-labelledby="h-appearance">
+      <h2 id="h-appearance">Appearance</h2>
+      <div class="segments themes" role="radiogroup" aria-labelledby="h-appearance" id="themes">
+        <button role="radio" data-theme="light">Light</button>
+        <button role="radio" data-theme="dark">Dark</button>
+        <button role="radio" data-theme="system">System</button>
+      </div>
+    </section>
+
+    <details>
+      <summary>About FocTube</summary>
+      <dl>
+        <dt>Name</dt><dd id="aboutName"></dd>
+        <dt>Version</dt><dd id="aboutVersion"></dd>
+        <dt>About</dt><dd id="aboutDesc"></dd>
+        <dt>Project</dt><dd><a href="https://github.com/srsuiux/foctube" target="_blank" rel="noopener noreferrer">github.com/srsuiux/foctube</a></dd>
+      </dl>
+    </details>
+
+    <details>
+      <summary>Privacy and data</summary>
+      <ul class="plain">
+        <li><strong>Accesses:</strong> the pages of www.youtube.com, to show or hide items.</li>
+        <li><strong>Stores:</strong> your settings (on/off, mode, Shorts, categories, theme).</li>
+        <li><strong>Where:</strong> locally in your browser with <code>chrome.storage.local</code>.</li>
+        <li><strong>Leaves the browser:</strong> nothing is sent by FocTube. It has no server and makes no network requests of its own.</li>
+        <li><strong>Third parties:</strong> none. No analytics, tracking, or external AI services.</li>
+        <li><strong>Permissions:</strong> <code>storage</code>, <code>sidePanel</code>; access to <code>https://www.youtube.com/*</code>.</li>
+        <li>YouTube still receives your normal browsing activity, as it would without FocTube.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Terms of use</summary>
+      <ol class="plain">
+        <li>FocTube hides or shows parts of the YouTube page according to your settings.</li>
+        <li>Filtering is rule-based and local, so it may miss or wrongly hide items. It is provided "as is", without warranty.</li>
+        <li>FocTube is not affiliated with or endorsed by YouTube or Google. YouTube's page structure can change and break features.</li>
+        <li>You are responsible for your settings and for complying with YouTube's terms.</li>
+        <li>These terms may change as the extension changes.</li>
+      </ol>
+    </details>
+  </main>
+  <script type="module" src="panel.js"></script>
+</body>
+</html>
