@@ -21,5 +21,7 @@ $('modes').addEventListener('click', (e) => {
   if (mode) updateSettings({ mode });
 });
 
+$('openSettings').addEventListener('click', () => chrome.runtime.openOptionsPage());
+
 getSettings().then(render);
 onSettingsChanged(render);
