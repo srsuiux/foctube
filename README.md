@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/icons/icon-128.png" alt="FocTube icon" width="96"></p>
+
 # FocTube
 
 A lightweight Chrome extension (Manifest V3) that gives you control over your YouTube feed. Minimal UI, local-first, no tracking.
@@ -27,7 +29,7 @@ FocTube runs entirely in your browser. It has no server, accounts, analytics or 
 manifest.json
 src/{popup,options,content,background,shared}/
 src/core/{storage,filter,modes}/
-docs/  tests/  assets/
+docs/  tests/  assets/icons/   (icon.svg is the source; run generate.py to rebuild PNGs)
 ```
 
 ## Contributing
