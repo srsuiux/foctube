@@ -1,15 +1,28 @@
 import { getSettings, onSettingsChanged } from '../core/storage/index.js';
+import { createFeedFilter } from './feed.js';
 
-const ATTR = 'data-foctube-hide-shorts';
+const SHORTS_ATTR = 'data-foctube-hide-shorts';
+let current = null;
 
-// Hiding is pure CSS keyed on this attribute (see shorts.css), so it covers
-// dynamically loaded feed items and SPA navigation without DOM observers.
+// Shorts hiding is pure CSS keyed on this attribute (see shorts.css), so it covers
+// dynamically loaded items and SPA navigation without DOM observers.
 // OFF (or Shorts shown) removes the attribute, leaving YouTube untouched.
-function apply(settings) {
+function applyShorts(settings) {
   const root = document.documentElement;
-  if (settings.enabled && settings.hideShorts) root.setAttribute(ATTR, '');
-  else root.removeAttribute(ATTR);
+  if (settings.enabled && settings.hideShorts) root.setAttribute(SHORTS_ATTR, '');
+  else root.removeAttribute(SHORTS_ATTR);
 }
 
-getSettings().then(apply);
-onSettingsChanged(apply);
+const feed = createFeedFilter(() => current);
+
+getSettings().then((settings) => {
+  current = settings;
+  applyShorts(settings);
+  feed.start();
+});
+
+onSettingsChanged((settings) => {
+  current = settings;
+  applyShorts(settings);
+  feed.refresh();
+});
