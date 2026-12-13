@@ -1,0 +1,12 @@
+:root {
+  --bg: #ffffff; --fg: #1a1a1a; --muted: #6b6b6b; --line: #e3e3e3;
+  --accent: #2563eb; --seg: #f2f2f2; --chip: #eef3ff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1b1b1d; --fg: #f1f1f1; --muted: #9a9a9a; --line: #333; --seg: #2a2a2d; --chip: #1f2a44;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1b1b1d; --fg: #f1f1f1; --muted: #9a9a9a; --line: #333; --seg: #2a2a2d; --chip: #1f2a44;
+}
