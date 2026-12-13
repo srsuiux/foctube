@@ -7,5 +7,5 @@ Status: no features implemented yet; this describes the intended design and must
 - **Where:** locally in your browser via `chrome.storage.local`.
 - **What leaves the browser:** nothing is sent by FocTube. It makes no network requests of its own and has no server.
 - **Third parties:** none. No analytics, tracking, or external AI services.
-- **Permissions:** `storage`; host access to `https://www.youtube.com/*`.
+- **Permissions:** `storage` (settings), `sidePanel` (show the FocTube panel); host access to `https://www.youtube.com/*`.
 - **Caveat:** YouTube itself still receives your normal browsing activity, as it would without FocTube.

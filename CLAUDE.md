@@ -3,7 +3,7 @@
 Git rules live in [GIT_SKILLS.md](GIT_SKILLS.md). Read both before working. The original product brief is [app-idea.md](app-idea.md).
 
 ## 1. Project overview
-FocTube is a lightweight Chrome extension (Manifest V3) that lets users control their YouTube feed: what to see, what to avoid, and what to focus on. It lives in the toolbar popup.
+FocTube is a lightweight Chrome extension (Manifest V3) that lets users control their YouTube feed: what to see, what to avoid, and what to focus on. Clicking the toolbar icon opens a Chrome side panel (like the Claude browser extension) that holds the entire UI; there is no popup or separate options page.
 
 Core philosophy: **minimal UI, meaningful control, 100% local processing, complete transparency.**
 
@@ -13,17 +13,16 @@ Core philosophy: **minimal UI, meaningful control, 100% local processing, comple
 - Content preferences: blocked and preferred categories, add/remove/edit.
 - Focus modes: Normal, Coding, Focus, Learning. Modes never overwrite saved preferences.
 - Themes: Light, Dark, System (persisted).
-- Settings: Appearance, Preferences, About (version read from the manifest), Privacy, Terms.
+- Side panel sections: ON/OFF, mode, Shorts, content preferences, Appearance, About (version read from the manifest), Privacy, Terms (the last three are collapsible).
 
 ## 3. Technical architecture
 Plain JavaScript (ES modules), no build step and no runtime dependencies until one is justified. UI and logic are separated.
 
 | Module | Path | Responsibility |
 |---|---|---|
-| Popup UI | `src/popup/` | Compact toolbar controller |
-| Options UI | `src/options/` | Preferences, appearance, About, Privacy, Terms |
+| Side panel UI | `src/sidepanel/` | The whole UI, opened from the toolbar icon via `chrome.sidePanel` |
 | Content scripts | `src/content/` | Observe YouTube's DOM (SPA navigation, lazy feed), apply filter results |
-| Background worker | `src/background/` | Lifecycle, defaults on install, message coordination |
+| Background worker | `src/background/` | Lifecycle, defaults on install, opens the side panel on icon click |
 | Storage layer | `src/core/storage/` | Only code that touches `chrome.storage` |
 | Filtering engine | `src/core/filter/` | Pure functions: item signals + prefs + mode -> show/hide |
 | Focus modes | `src/core/modes/` | Mode definitions layered over (never mutating) prefs |
@@ -41,7 +40,7 @@ manifest.json
 CLAUDE.md  GIT_SKILLS.md  app-idea.md  .gitmessage  .gitignore
 assets/icons/
 docs/            privacy, terms, architecture notes
-src/{popup,options,content,background,shared}/
+src/{sidepanel,content,background,shared}/
 src/core/{storage,filter,modes}/
 tests/
 ```
@@ -54,13 +53,13 @@ tests/
 - Never duplicate the version string; read `chrome.runtime.getManifest().version`.
 
 ## 6. UI/UX guidelines
-- Popup is a small controller, not a dashboard. Order: branding, ON/OFF, current mode, Shorts toggle, preferences, settings.
+- The side panel is a controller, not a dashboard. Order: branding, ON/OFF, mode, Shorts toggle, preferences, appearance, then collapsible About/Privacy/Terms. Layout must be fluid (the panel width is user-resizable).
 - Progressive disclosure; no stats, graphs, or decoration.
 - Theme via CSS custom properties; `prefers-color-scheme` for System. Verify all three themes.
 - Subtle transitions only; respect `prefers-reduced-motion`. Keyboard accessible, labelled controls.
 
 ## 7. Privacy requirements (non-negotiable)
-No backend, accounts, sync, analytics, tracking, external AI/APIs, or unnecessary network requests. Preferences live in `chrome.storage` locally. Minimal permissions: currently `storage` and host access to `https://www.youtube.com/*` only.
+No backend, accounts, sync, analytics, tracking, external AI/APIs, or unnecessary network requests. Preferences live in `chrome.storage` locally. Minimal permissions: currently `storage`, `sidePanel` and host access to `https://www.youtube.com/*` only.
 - Adding a permission, network call, or third-party code requires explicitly revisiting the local-only requirement with the user first.
 - `docs/PRIVACY.md` and `docs/TERMS.md` must match the code and manifest; update them in the same commit as any change affecting data or permissions. Do not claim "never transmitted" beyond what the implementation guarantees (note that Chrome itself may sync `chrome.storage.sync`; we use `storage.local`).
 - If something can't be done reliably without an external service, document the limitation instead.
