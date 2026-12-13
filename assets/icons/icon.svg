@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="FocTube">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4f8bff"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="228" fill="url(#bg)"/>
+  <circle cx="512" cy="512" r="300" fill="none" stroke="#fff" stroke-width="60"/>
+  <path d="M446 372 L446 652 Q446 676 467 664 L690 530 Q710 512 690 494 L467 360 Q446 348 446 372 Z" fill="#fff"/>
+</svg>
