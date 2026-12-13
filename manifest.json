@@ -4,5 +4,27 @@
   "version": "0.0.1",
   "description": "Control what you see on YouTube. Local-first, no tracking.",
   "permissions": ["storage"],
-  "host_permissions": ["https://www.youtube.com/*"]
+  "host_permissions": ["https://www.youtube.com/*"],
+  "action": {
+    "default_title": "FocTube",
+    "default_popup": "src/popup/popup.html"
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "css": ["src/content/shorts.css"],
+      "js": ["src/content/loader.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/content/main.js", "src/core/storage/index.js", "src/shared/constants.js"],
+      "matches": ["https://www.youtube.com/*"]
+    }
+  ]
 }
