@@ -39,10 +39,10 @@ export function matchCategories(signals, names) {
 
 /**
  * Decide what to do with one feed item.
- * @returns {{action: 'show'|'hide'|'dim', matched: string[]}}
+ * @returns {{action: 'show'|'hide', matched: string[]}}
  *  - OFF: always show.
  *  - Blocked category match: hide (blocked wins over everything else).
- *  - Non-Normal mode: items outside the mode + preferred categories are dimmed.
+ *  - Non-Normal mode: items outside the mode + preferred categories are hidden.
  *  - Normal mode: only blocked categories apply.
  */
 export function decide(signals, settings) {
@@ -57,7 +57,7 @@ export function decide(signals, settings) {
   const focus = focusCategoriesFor(settings.mode, settings.preferred);
   if (focus.length) {
     const matched = matchCategories(signals, focus);
-    return { action: matched.length ? 'show' : 'dim', matched };
+    return { action: matched.length ? 'show' : 'hide', matched };
   }
   return { action: 'show', matched: [] };
 }

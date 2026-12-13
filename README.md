@@ -11,7 +11,7 @@ Early development. Working today:
 - Hide Shorts removes Shorts shelves and entries from YouTube. Turning FocTube off restores YouTube.
 - Settings persist locally in your browser.
 
-- Category filtering: blocked categories are hidden. In Coding, Focus and Learning modes, videos outside the mode and your preferred categories are dimmed (hover to reveal). Matching uses local keyword rules over the title, channel and description snippet, so it is approximate and can miss or mis-flag videos.
+- Category filtering: blocked categories are hidden. In Coding, Focus and Learning modes, videos outside the mode and your preferred categories are hidden. Matching uses local keyword rules over the title, channel and description snippet, so it is approximate and can miss or mis-flag videos.
 
 Run the unit tests with `npm test` (Node 20+, no dependencies).
 

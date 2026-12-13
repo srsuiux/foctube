@@ -39,14 +39,14 @@ test('matches on channel and snippet, not just title', () => {
   assert.equal(decide(item('Episode 4', { snippet: 'a murder mystery' }), s).action, 'hide');
 });
 
-test('Normal mode does not dim; preferred has no effect', () => {
+test('Normal mode hides nothing extra; preferred has no effect', () => {
   const s = { ...base, preferred: ['programming'] };
   assert.equal(decide(item('Cooking pasta'), s).action, 'show');
 });
 
-test('Coding mode dims non-matching and keeps matching', () => {
+test('Coding mode hides non-matching and keeps matching', () => {
   const s = { ...base, mode: 'coding' };
-  assert.equal(decide(item('Cooking pasta'), s).action, 'dim');
+  assert.equal(decide(item('Cooking pasta'), s).action, 'hide');
   assert.equal(decide(item('TypeScript tutorial'), s).action, 'show');
   assert.equal(decide(item('Deep focus music for coding'), s).action, 'show');
 });
@@ -54,7 +54,7 @@ test('Coding mode dims non-matching and keeps matching', () => {
 test('Focus mode keeps ambient/instrumental music', () => {
   const s = { ...base, mode: 'focus' };
   assert.equal(decide(item('4 hours ambient focus music'), s).action, 'show');
-  assert.equal(decide(item('Celebrity news'), s).action, 'dim');
+  assert.equal(decide(item('Celebrity news'), s).action, 'hide');
 });
 
 test('preferred categories extend the active mode', () => {
