@@ -1,0 +1,12 @@
+/* Active only when <html data-foctube-hide-shorts> is set by main.js. */
+html[data-foctube-hide-shorts] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html[data-foctube-hide-shorts] ytd-rich-shelf-renderer[is-shorts],
+html[data-foctube-hide-shorts] ytd-reel-shelf-renderer,
+html[data-foctube-hide-shorts] ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+html[data-foctube-hide-shorts] ytd-video-renderer:has(a[href^="/shorts/"]),
+html[data-foctube-hide-shorts] ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+html[data-foctube-hide-shorts] ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+html[data-foctube-hide-shorts] ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html[data-foctube-hide-shorts] ytd-mini-guide-entry-renderer[aria-label="Shorts"] {
+  display: none !important;
+}
