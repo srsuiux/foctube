@@ -1,0 +1,10 @@
+# <type>(<scope>): <description>   (max 72 chars, imperative, no period)
+#
+# Why this change was made (wrap at 72 chars). Explain the reason, not the diff.
+#
+# Types: feat fix docs style refactor perf test build ci chore revert
+# Scopes: popup options content background storage filter modes shared
+#         manifest privacy docs
+# Breaking change? Add a footer:  BREAKING CHANGE: <explanation>
+# Issue refs? Add a footer:       Refs: #123
+# See GIT_SKILLS.md
