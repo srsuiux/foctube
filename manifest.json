@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "FocTube",
+  "version": "0.0.1",
+  "description": "Control what you see on YouTube. Local-first, no tracking.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.youtube.com/*"]
+}
